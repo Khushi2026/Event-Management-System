@@ -1,0 +1,194 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<title>Vendor Dashboard</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #eef2f7, #dfe9f3);
+}
+
+/* HEADER */
+.header{
+    background: linear-gradient(135deg, #1f3c5b, #2c5364);
+    padding:18px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.user{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.user img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.4);
+}
+
+/* MAIN GRID */
+.container{
+    width:90%;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:25px;
+}
+
+/* CARD */
+.card{
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(12px);
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    transition:0.3s;
+    position:relative;
+}
+
+.card:hover{
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+
+/* CARD TITLE */
+.card h2{
+    margin-bottom:15px;
+    color:#1f3c5b;
+}
+
+/* TEXT */
+.card p{
+    margin:6px 0;
+    color:#333;
+    font-size:14px;
+}
+
+/* BUTTON */
+button{
+    margin-top:12px;
+    padding:10px 18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    background: linear-gradient(135deg, #ff7a18, #ffb347);
+    color:white;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(255,122,24,0.4);
+}
+
+button:hover{
+    transform: scale(1.08);
+    box-shadow:0 10px 25px rgba(255,122,24,0.6);
+}
+
+/* SMALL TEXT */
+#lastLogin{
+    font-size:12px;
+    opacity:0.8;
+}
+
+/* ICONS (optional) */
+.icon{
+    font-size:22px;
+    margin-bottom:10px;
+    display:block;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">Vendor Dashboard</div>
+
+    <div class="user">
+        <img src="vendor.jpg">
+        <div>
+            <div id="username"></div>
+            <div id="lastLogin" style="font-size:12px;"></div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- MAIN -->
+<div class="container">
+
+    <!-- PROFILE -->
+    <div class="card">
+        <h2>My Profile</h2>
+        <p><b>Name:</b> <span id="name"></span></p>
+        <p><b>Email:</b> <span id="email"></span></p>
+        <p><b>City:</b> <span id="city"></span></p>
+    </div>
+
+    <!-- SEE ORDERS -->
+    <div class="card">
+        <h2>Orders</h2>
+        <button onclick="goOrders()">See Orders</button>
+    </div>
+
+    <!-- RATING -->
+    <div class="card">
+        <h2>Rating</h2>
+        <button onclick="goRating()">View Rating</button>
+    </div>
+
+</div>
+
+<script>
+
+// 🔥 USER DATA
+const user = JSON.parse(localStorage.getItem("userData"));
+
+if(!user){
+    alert("Please login first");
+    window.location.href = "Vendor_login.html";
+}
+
+// DISPLAY USER
+document.getElementById("username").innerText = user.name;
+document.getElementById("name").innerText = user.name;
+document.getElementById("email").innerText = user.email;
+document.getElementById("city").innerText = user.city || "Not Provided";
+
+// LAST LOGIN
+document.getElementById("lastLogin").innerText =
+    "Last Login: " + new Date().toLocaleString();
+
+// BUTTON FUNCTIONS
+function goOrders(){
+    window.location.href = "Vendor_Order_Page.html";
+}
+
+function goRating(){
+    alert("Rating system coming soon ⭐");
+}
+
+</script>
+
+</body>
+</html>

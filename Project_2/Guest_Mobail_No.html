@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html ng-app="guestApp">
+<head>
+<title>Add Guest</title>
+
+<script src="angular.min.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #dfe9f3, #eef2f7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:420px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h1{
+    margin-bottom:20px;
+    color:#1f3c5b;
+}
+
+/* INPUT GROUP */
+.input-group{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+input{
+    flex:1;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    outline:none;
+}
+
+input:focus{
+    border-color:#ff9800;
+}
+
+/* BUTTON */
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.add-btn{
+    background:#ff9800;
+    color:white;
+}
+
+.add-btn:hover{
+    background:#ff5722;
+}
+
+/* LIST */
+.list{
+    margin-top:15px;
+    text-align:left;
+}
+
+.list-item{
+    display:flex;
+    justify-content:space-between;
+    background:#f5f5f5;
+    padding:8px;
+    border-radius:6px;
+    margin-bottom:5px;
+}
+
+/* SUBMIT */
+.submit-btn{
+    margin-top:15px;
+    width:100%;
+    background:#28a745;
+    color:white;
+}
+
+.submit-btn:hover{
+    background:#218838;
+}
+
+/* SUCCESS */
+.success{
+    margin-top:15px;
+    color:green;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body ng-controller="guestController">
+
+<div class="container">
+
+    <h1>✨ Add Guests</h1>
+
+    <!-- INPUT ROW -->
+    <div class="input-group">
+        <input type="text" ng-model="guestName" placeholder="Guest Name">
+        <input type="text" ng-model="guestMobile" placeholder="Mobile Number">
+
+        <button class="add-btn" ng-click="addGuest()">Add</button>
+    </div>
+
+    <!-- LIST -->
+    <div class="list" ng-show="guests.length > 0">
+
+        <div class="list-item" ng-repeat="g in guests">
+            <span>{{g.name}}</span>
+            <span>{{g.mobile}}</span>
+        </div>
+
+    </div>
+
+    <!-- SUBMIT -->
+    <button class="submit-btn" 
+            ng-show="guests.length > 0" 
+            ng-click="submitGuests()">
+        Submit All Guests
+    </button>
+
+    <!-- SUCCESS -->
+    <div class="success" ng-show="submitted">
+        ✅ Guests Submitted Successfully!
+    </div>
+
+</div>
+
+<script>
+angular.module("guestApp", [])
+.controller("guestController", function($scope){
+
+    $scope.guests = [];
+    $scope.submitted = false;
+
+    $scope.addGuest = function(){
+        if($scope.guestName && $scope.guestMobile){
+            $scope.guests.push({
+                name: $scope.guestName,
+                mobile: $scope.guestMobile
+            });
+
+            $scope.guestName = "";
+            $scope.guestMobile = "";
+        }
+    };
+
+    $scope.submitGuests = function(){
+        $scope.submitted = true;
+        console.log($scope.guests); // future backend use
+    };
+
+});
+</script>
+
+</body>
+</html>

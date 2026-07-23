@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register Account</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:8px;
+}
+input, select, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#ffd700;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Create New Account</h2>
+
+<form onsubmit="success(); return false;">
+
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="date" id="dob" required>
+
+<select id="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input type="text" id="mobile" placeholder="Mobile Number" required>
+<input type="email" id="email" placeholder="Email Address" required>
+<textarea id="address" placeholder="Full Address" required></textarea>
+<input type="text" id="city" placeholder="City" required>
+
+<select id="idType" required>
+<option value="">Select ID Proof Type</option>
+<option>Aadhar Card</option>
+<option>Driving Licence</option>
+<option>PAN Card</option>
+</select>
+
+<input type="text" id="idNumber" placeholder="Enter ID Number" required>
+
+<input type="password" id="password" placeholder="Create Password" required>
+<input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+<button type="submit">Create Account</button>
+
+</form>
+</div>
+
+<script>
+async function success(){
+
+    const dataObj = {
+        name: document.getElementById("name").value,
+        dob: document.getElementById("dob").value,
+        gender: document.getElementById("gender").value,
+        mobile: document.getElementById("mobile").value,
+        email: document.getElementById("email").value,
+        address: document.getElementById("address").value,
+        city: document.getElementById("city").value,
+        idType: document.getElementById("idType").value,
+        idNumber: document.getElementById("idNumber").value,
+        password: document.getElementById("password").value,
+        role: "vendor"
+    };
+
+    if(dataObj.password !== document.getElementById("confirmPassword").value){
+        alert("Password not match");
+        return;
+    }
+
+    const res = await fetch("http://localhost:5000/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(dataObj)
+    });
+
+    const data = await res.text();
+    alert(data);
+
+    window.location.href = "host-login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Our Team</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            padding:60px 20px;
+            background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+            url("2.jpg");
+            background-size:cover;
+            background-position:center;
+            color:white;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .team-container{
+            display:flex;
+            justify-content:center;
+            gap:30px;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            width:250px;
+            background:white;
+            color:#333;
+            border-radius:15px;
+            overflow:hidden;
+            text-align:center;
+            box-shadow:0 15px 30px rgba(0,0,0,0.5);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            width:100%;
+            height:200px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:15px;
+        }
+
+        .role{
+            color:#f9c74f;
+            font-weight:bold;
+            margin:5px 0;
+        }
+
+        .info{
+            font-size:13px;
+            margin:3px 0;
+        }
+
+        .btn{
+            margin-top:10px;
+            padding:7px 15px;
+            border:none;
+            border-radius:20px;
+            background:#f9c74f;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        /* MODAL */
+
+        .modal{
+            display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.8);
+            justify-content:center;
+            align-items:center;
+        }
+
+        .modal-content{
+            background:white;
+            color:#333;
+            width:400px;
+            padding:25px;
+            border-radius:15px;
+            text-align:center;
+            position:relative;
+        }
+
+        .modal-content img{
+            width:150px;
+            height:150px;
+            border-radius:50%;
+            object-fit:cover;
+            margin-bottom:15px;
+        }
+
+        .close{
+            position:absolute;
+            top:10px;
+            right:15px;
+            font-size:20px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Contact Our Team</h1>
+
+<div class="team-container">
+
+    <!-- MEMBER 1 -->
+    <div class="card">
+        <img src="harsh.jpg">
+        <div class="card-content">
+            <h3>Harsh Khandhar</h3>
+            <div class="role">Frontend Developer</div>
+            <div class="info">📞 9876543210</div>
+            <div class="info">📧 harsh@fusion.com</div>
+            <button class="btn"
+                onclick="openModal('Harsh Khandhar','Frontend Developer','HTML, CSS, JS','2 Years','9876543210','harsh@fusion.com','Ahmedabad','harsh.jpg')">
+                More Details
+            </button>
+        </div>
+    </div>
+
+    <!-- MEMBER 2 -->
+    <div class="card">
+        <img src="member2.jpg">
+        <div class="card-content">
+            <h3>Member Two</h3>
+            <div class="role">Backend Developer</div>
+            <div class="info">📞 9123456780</div>
+            <div class="info">📧 backend@fusion.com</div>
+            <button class="btn"
+                onclick="openModal('Member Two','Backend Developer','PHP, MySQL','2 Years','9123456780','backend@fusion.com','Ahmedabad','member2.jpg')">
+                More Details
+            </button>
+        </div>
+    </div>
+
+    <!-- MEMBER 3 -->
+    <div class="card">
+        <img src="member3.jpg">
+        <div class="card-content">
+            <h3>Member Three</h3>
+            <div class="role">Event Planner</div>
+            <div class="info">📞 9012345678</div>
+            <div class="info">📧 planner@fusion.com</div>
+            <button class="btn"
+                onclick="openModal('Member Three','Event Planner','Management, Coordination','3 Years','9012345678','planner@fusion.com','Ahmedabad','member3.jpg')">
+                More Details
+            </button>
+        </div>
+    </div>
+
+    <!-- MEMBER 4 -->
+    <div class="card">
+        <img src="member4.jpg">
+        <div class="card-content">
+            <h3>Member Four</h3>
+            <div class="role">Marketing Head</div>
+            <div class="info">📞 9988776655</div>
+            <div class="info">📧 marketing@fusion.com</div>
+            <button class="btn"
+                onclick="openModal('Member Four','Marketing Head','Promotion, Branding','2 Years','9988776655','marketing@fusion.com','Ahmedabad','member4.jpg')">
+                More Details
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">✖</span>
+        <img id="modalImg">
+        <h2 id="modalName"></h2>
+        <p><strong>Role:</strong> <span id="modalRole"></span></p>
+        <p><strong>Skills:</strong> <span id="modalSkills"></span></p>
+        <p><strong>Experience:</strong> <span id="modalExp"></span></p>
+        <p><strong>Phone:</strong> <span id="modalPhone"></span></p>
+        <p><strong>Email:</strong> <span id="modalEmail"></span></p>
+        <p><strong>Location:</strong> <span id="modalLoc"></span></p>
+    </div>
+</div>
+
+<script>
+function openModal(name, role, skills, exp, phone, email, loc, img){
+    document.getElementById("modalName").innerText = name;
+    document.getElementById("modalRole").innerText = role;
+    document.getElementById("modalSkills").innerText = skills;
+    document.getElementById("modalExp").innerText = exp;
+    document.getElementById("modalPhone").innerText = phone;
+    document.getElementById("modalEmail").innerText = email;
+    document.getElementById("modalLoc").innerText = loc;
+    document.getElementById("modalImg").src = img;
+
+    document.getElementById("detailsModal").style.display = "flex";
+}
+
+function closeModal(){
+    document.getElementById("detailsModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>

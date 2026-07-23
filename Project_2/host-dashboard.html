@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Host Dashboard</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #eef2f7, #dfe9f3);
+}
+
+/* HEADER */
+.header{
+    background: linear-gradient(135deg, #1f3c5b, #2e5f8a);
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.user{
+    display:flex;
+    align-items:center;
+}
+
+.user img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    margin-right:10px;
+    border:2px solid white;
+}
+
+/* MAIN */
+.container{
+    width:90%;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    transition:0.3s;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#1f3c5b;
+}
+
+/* PROFILE TEXT */
+.card p{
+    margin:6px 0;
+    color:#333;
+}
+
+/* BUTTON */
+button{
+    margin-top:10px;
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background: linear-gradient(135deg, #ff5722, #ff9800);
+}
+
+/* SMALL TEXT */
+#lastLogin{
+    opacity:0.8;
+    font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">Fusion Event Management</div>
+
+    <div class="user">
+        <img src="Host.jpg">
+        <div>
+            <div id="username"></div>
+            <div id="lastLogin" style="font-size:12px;"></div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h2>My Profile</h2>
+        <p><b>Name:</b> <span id="name"></span></p>
+        <p><b>Email:</b> <span id="email"></span></p>
+        <p><b>Mobile:</b> <span id="mobile"></span></p>
+        <p><b>City:</b> <span id="city"></span></p>
+    </div>
+
+    <div class="card">
+        <h2>Create Event</h2>
+        <button onclick="goCreateEvent()">Create New Event</button>
+    </div>
+
+    <div class="card">
+        <h2>My Orders</h2>
+        <button onclick="goOrders()">See My Orders</button>
+    </div>
+
+    <div class="card">
+        <h2>Guest Management</h2>
+        <button onclick="goGuest()">Send Invitation</button>
+    </div>
+
+</div>
+
+<script>
+
+window.onload = function(){
+
+    let raw = localStorage.getItem("userData");
+
+    if(!raw){
+        alert("Login required");
+        window.location.href = "host-login.html";
+        return;
+    }
+
+    let user;
+
+    try{
+        user = JSON.parse(raw);
+    }catch(e){
+        alert("User data error, login again");
+        localStorage.removeItem("userData");
+        window.location.href = "host-login.html";
+        return;
+    }
+
+    // SAFE SET
+    document.getElementById("username").innerText = user?.name || "";
+    document.getElementById("name").innerText = user?.name || "";
+    document.getElementById("email").innerText = user?.email || "";
+    document.getElementById("mobile").innerText = user?.mobile || "Not Provided";
+    document.getElementById("city").innerText = user?.city || "Not Provided";
+
+    document.getElementById("lastLogin").innerText =
+        "Last Login: " + new Date().toLocaleString();
+};
+
+
+// 👉 IMPORTANT (આ બહાર જ રાખવા)
+function goCreateEvent(){
+    window.location.href = "Create_Event.html";
+}
+
+function goOrders(){
+    window.location.href = "my-events.html";
+}
+
+function goGuest(){
+    window.location.href = "Guest_Mobail_No.html";
+}
+
+</script>
+
+</body>
+</html>
