@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vendor Orders</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+    margin:0;
+}
+
+h1{
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.pending{ color:orange; font-weight:bold; }
+.approved{ color:green; font-weight:bold; }
+.rejected{ color:red; font-weight:bold; }
+
+button{
+    padding:8px 15px;
+    margin:5px;
+    border:none;
+    cursor:pointer;
+}
+
+.btn-approve{ background:green; color:white; }
+.btn-reject{ background:red; color:white; }
+</style>
+
+</head>
+
+<body>
+
+<h1>Vendor Orders</h1>
+
+<div class="container" id="orders"></div>
+
+<script>
+
+// 🔥 USER CHECK
+const user = JSON.parse(localStorage.getItem("userData"));
+
+if(!user){
+    alert("Please login first");
+    window.location.href = "Vendor_login.html";
+}
+
+// 🔥 FINAL FIX (IMPORTANT)
+const email = user.vendorEmail || user.email;
+
+console.log("Using Email:", email); // DEBUG
+
+async function loadOrders(){
+
+    try{
+        const res = await fetch(`http://localhost:5000/vendor/orders/email/${email}`);
+        const orders = await res.json();
+
+        console.log("Orders:", orders);
+
+        let html = "";
+
+        if(!orders || orders.length === 0){
+            html = "<h3 style='text-align:center;'>No Orders Found</h3>";
+        }
+
+        orders.forEach(o => {
+
+            let statusClass = "pending";
+            if(o.status === "approved") statusClass = "approved";
+            if(o.status === "rejected") statusClass = "rejected";
+
+            html += `
+            <div class="card">
+
+                <h3>📌 ${o.eventDescription}</h3>
+
+                <p><b>Customer:</b> ${o.hostName}</p>
+                <p><b>Mobile:</b> ${o.hostMobile}</p>
+
+                <p class="${statusClass}">
+                    Status: ${o.status.toUpperCase()}
+                </p>
+            `;
+
+            if(o.status === "pending"){
+                html += `
+                    <button class="btn-approve" onclick="update('${o._id}','approved')">Approve</button>
+                    <button class="btn-reject" onclick="update('${o._id}','rejected')">Reject</button>
+                `;
+            }
+
+            html += `</div>`;
+        });
+
+        document.getElementById("orders").innerHTML = html;
+
+    }catch(err){
+        console.log(err);
+        document.getElementById("orders").innerHTML = "<h3>Error loading orders</h3>";
+    }
+}
+
+// 🔥 UPDATE STATUS
+async function update(id, status){
+
+    await fetch("http://localhost:5000/order/update", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({
+            orderId: id,
+            status: status
+        })
+    });
+
+    loadOrders();
+}
+
+// 🔥 START
+loadOrders();
+
+</script>
+
+</body>
+</html>

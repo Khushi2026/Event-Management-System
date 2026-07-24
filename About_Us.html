@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Us - Fusion Event Management</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            padding:60px 20px;
+            color:white;
+
+            /* YOUR NEW BACKGROUND IMAGE */
+            background-image:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+                url("2.jpg");
+
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+            background-attachment:fixed;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:40px;
+            letter-spacing:2px;
+        }
+
+        .section{
+            max-width:1000px;
+            margin:40px auto;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.95);
+            color:#333;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.5);
+            margin-bottom:25px;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+        }
+
+        .card h2{
+            color:#f9c74f;
+            margin-bottom:10px;
+        }
+
+        .vm-container{
+            display:flex;
+            gap:25px;
+            flex-wrap:wrap;
+        }
+
+        .vm-container .card{
+            flex:1;
+            min-width:280px;
+        }
+
+        /* REVIEW SECTION */
+
+        .review-wrapper{
+            overflow:hidden;
+        }
+
+        .review-container{
+            display:flex;
+            gap:30px;
+            animation:slide 18s infinite linear;
+        }
+
+        .review-card{
+            min-width:300px;
+            background:rgba(255,255,255,0.95);
+            color:#333;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.5);
+            text-align:center;
+            transition:0.3s;
+        }
+
+        .review-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .review-text{
+            font-style:italic;
+            margin-bottom:15px;
+            font-size:14px;
+        }
+
+        .stars{
+            color:#f9c74f;
+            font-size:18px;
+            margin-bottom:10px;
+        }
+
+        .review-card h3{
+            margin:5px 0;
+            color:#f9c74f;
+        }
+
+        .review-card span{
+            font-size:13px;
+            color:#666;
+        }
+
+        @keyframes slide{
+            0%{ transform:translateX(0); }
+            100%{ transform:translateX(-50%); }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>ABOUT US</h1>
+
+<div class="section">
+
+    <div class="card">
+        <h2>Company Information</h2>
+        <p>
+            Fusion Event Management provides complete event planning solutions
+            including venue booking, decoration, catering, entertainment,
+            and event coordination.
+        </p>
+        <p>
+            We focus on creativity, professionalism, and smooth execution
+            to make every event memorable and stress-free.
+        </p>
+    </div>
+
+    <div class="vm-container">
+
+        <div class="card">
+            <h2>Our Vision</h2>
+            <p>
+                To become a leading and trusted event management platform
+                delivering innovative and unforgettable event experiences.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Our Mission</h2>
+            <p>
+                To provide affordable, reliable, and well-organized event
+                services through teamwork and dedication.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<h1 style="margin-top:60px;">CUSTOMER REVIEWS</h1>
+
+<div class="section review-wrapper">
+    <div class="review-container">
+
+        <div class="review-card">
+            <p class="review-text">
+                "Fusion Event Management made our wedding unforgettable!"
+            </p>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <h3>Riya Sharma</h3>
+            <span>Wedding Client</span>
+        </div>
+
+        <div class="review-card">
+            <p class="review-text">
+                "Professional team and excellent coordination."
+            </p>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <h3>Rahul Patel</h3>
+            <span>Corporate Event</span>
+        </div>
+
+        <div class="review-card">
+            <p class="review-text">
+                "Creative decoration and smooth execution."
+            </p>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <h3>Neha Desai</h3>
+            <span>Birthday Event</span>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

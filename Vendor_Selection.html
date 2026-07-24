@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Vendors - Fusion Event</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#868e9d,#b7c7d9);
+    color:#111;
+}
+
+h1{
+    text-align:center;
+    padding:20px;
+}
+
+.filter-box{
+    width:90%;
+    margin:auto;
+    background:rgba(255,255,255,0.1);
+    padding:15px;
+    border-radius:15px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+select{
+    padding:10px;
+    border-radius:8px;
+    border:none;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.vendor-card{
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    position:relative;
+    transition:0.3s;
+}
+
+.vendor-card:hover{
+    transform:translateY(-5px);
+}
+
+.vendor-card input{
+    position:absolute;
+    top:10px;
+    right:10px;
+}
+
+button{
+    display:block;
+    margin:20px auto;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff9800;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Select Vendors</h1>
+
+<div class="filter-box">
+<select id="typeFilter" onchange="applyFilter()">
+<option value="">All Types</option>
+<option>Catering</option>
+<option>Decoration</option>
+<option>Photography</option>
+<option>DJ</option>
+</select>
+
+<select id="cityFilter" onchange="applyFilter()"></select>
+
+</div>
+
+<div class="container" id="vendorContainer"></div>
+
+<button onclick="proceed()">Proceed</button>
+
+<script>
+
+let allVendors=[];
+let currentList=[]; // 🔥 IMPORTANT
+
+// 🔥 LOAD
+async function loadVendors(){
+    const res = await fetch("http://localhost:5000/vendors");
+    allVendors = await res.json();
+
+    currentList = allVendors; // 🔥 important
+
+    loadCities();
+    render(currentList);
+}
+
+// 🔥 CITY
+function loadCities(){
+    let cities = [...new Set(allVendors.map(v=>v.city))];
+
+    let html = `<option value="">All Cities</option>`;
+
+    cities.forEach(c=>{
+        html += `<option>${c}</option>`;
+    });
+
+    document.getElementById("cityFilter").innerHTML = html;
+}
+
+// 🔥 FILTER
+function applyFilter(){
+
+    const type = document.getElementById("typeFilter").value;
+    const city = document.getElementById("cityFilter").value;
+
+    currentList = allVendors.filter(v=>{
+        if(type && !(v.vendorTypes||[]).includes(type)) return false;
+        if(city && v.city !== city) return false;
+        return true;
+    });
+
+    render(currentList);
+}
+
+// 🔥 RENDER
+function render(vendors){
+
+    let html="";
+
+    vendors.forEach((v,i)=>{
+
+        html += `
+        <div class="vendor-card" data-index="${i}">
+            <input type="checkbox">
+
+            <h3>${v.businessName}</h3>
+            <p><b>Owner:</b> ${v.ownerName}</p>
+            <p><b>City:</b> ${v.city}</p>
+            <p><b>Email:</b> ${v.vendorEmail}</p>
+        </div>
+        `;
+    });
+
+    document.getElementById("vendorContainer").innerHTML = html;
+}
+
+// 🔥 FINAL FIX
+async function proceed(){
+
+    let selected=[];
+
+    document.querySelectorAll(".vendor-card").forEach(card=>{
+        const check = card.querySelector("input");
+
+        if(check.checked){
+            const v = currentList[card.dataset.index]; // 🔥 FIX
+            selected.push({
+                _id: v._id,
+                businessName: v.businessName,
+                vendorEmail: v.vendorEmail
+            });
+        }
+    });
+
+    if(selected.length===0){
+        alert("Select at least one vendor");
+        return;
+    }
+
+    const user = JSON.parse(localStorage.getItem("userData"));
+
+    await fetch("http://localhost:5000/create-order",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            hostId:user._id,
+            vendors:selected,
+            description:localStorage.getItem("eventDescription"),
+            eventId: localStorage.getItem("eventId")
+        })
+    });
+
+    alert("Order Created");
+
+    window.location.href="host-dashboard.html";
+}
+
+loadVendors();
+
+</script>
+
+</body>
+</html>

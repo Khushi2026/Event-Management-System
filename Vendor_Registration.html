@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vendor Registration - Fusion Event</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    background-image:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+        url("forest-event.jpg");
+    background-size:cover;
+    background-position:center;
+}
+
+.container{
+    width:700px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.6);
+    color:white;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-size:14px;
+}
+
+input, textarea{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+}
+
+textarea{
+    resize:none;
+}
+
+/* Multi Vendor Type */
+.type-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:8px;
+}
+
+.type-container label{
+    font-size:14px;
+}
+
+/* Service Section */
+.serviceRow{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.serviceRow input{
+    flex:1;
+}
+
+.serviceRow button{
+    background:red;
+    color:white;
+    border:none;
+    padding:6px 10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Buttons */
+.add-btn{
+    margin-top:15px;
+    background:#3498db;
+    color:white;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.submit-btn{
+    margin-top:20px;
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:25px;
+    background:#f9c74f;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    background:#f8961e;
+    transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Vendor Registration</h2>
+
+<form onsubmit="registerVendor(event)">
+
+<label>Business Name</label>
+<input type="text" id="businessName" required>
+
+<label>Owner Name</label>
+<input type="text" required>
+
+<label>Phone Number</label>
+<input type="tel" required>
+
+<label>Email</label>
+<input type="email" required>
+
+<label>Location (City)</label>
+<input type="text" required>
+
+<hr style="margin:15px 0;">
+
+<h3>Vendor Types (Select Multiple)</h3>
+
+<div class="type-container">
+    <label><input type="checkbox" name="vendorType" value="Catering"> Catering</label>
+    <label><input type="checkbox" name="vendorType" value="Decoration"> Decoration</label>
+    <label><input type="checkbox" name="vendorType" value="Photography"> Photography</label>
+    <label><input type="checkbox" name="vendorType" value="Videography"> Videography</label>
+    <label><input type="checkbox" name="vendorType" value="DJ"> DJ Services</label>
+    <label><input type="checkbox" name="vendorType" value="Live Band"> Live Band</label>
+    <label><input type="checkbox" name="vendorType" value="Stage Setup"> Stage Setup</label>
+    <label><input type="checkbox" name="vendorType" value="Lighting"> Lighting</label>
+    <label><input type="checkbox" name="vendorType" value="LED Screen"> LED Screen</label>
+</div>
+
+<hr style="margin:15px 0;">
+
+<h3>Services Offered</h3>
+
+<div id="serviceContainer">
+
+<div class="serviceRow">
+    <input type="text" placeholder="Service Name (e.g. Veg Menu)" required>
+    <input type="number" placeholder="Price (₹)" required>
+    <button type="button" onclick="removeService(this)">X</button>
+</div>
+
+</div>
+
+<button type="button" class="add-btn" onclick="addService()">+ Add Another Service</button>
+
+<button type="submit" class="submit-btn">Register Vendor</button>
+
+</form>
+
+</div>
+
+<script>
+
+function addService(){
+    let container=document.getElementById("serviceContainer");
+
+    let newRow=document.createElement("div");
+    newRow.classList.add("serviceRow");
+
+    newRow.innerHTML=`
+        <input type="text" placeholder="Service Name" required>
+        <input type="number" placeholder="Price (₹)" required>
+        <button type="button" onclick="removeService(this)">X</button>
+    `;
+
+    container.appendChild(newRow);
+}
+
+function removeService(button){
+    button.parentElement.remove();
+}
+
+async function registerVendor(e){
+    e.preventDefault();
+
+    // 🔥 GET ALL DATA (frontend same use)
+    const business = document.getElementById("businessName").value;
+    const ownerName = document.querySelectorAll("input")[1].value;
+    const phone = document.querySelectorAll("input")[2].value;
+    const email = document.querySelectorAll("input")[3].value;
+    const city = document.querySelectorAll("input")[4].value;
+
+    // vendor types
+    let selectedTypes=[];
+    document.querySelectorAll('input[name="vendorType"]:checked')
+        .forEach(cb=>selectedTypes.push(cb.value));
+
+    // services
+    let services=[];
+    document.querySelectorAll(".serviceRow").forEach(row=>{
+        services.push({
+            name: row.children[0].value,
+            price: row.children[1].value
+        });
+    });
+
+    // 🔥 SEND TO BACKEND
+    const res = await fetch("http://localhost:5000/vendor/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            businessName: business,
+            ownerName,
+            phone,
+            vendorEmail: email,
+            city,
+            vendorTypes: selectedTypes,
+            services
+        })
+    });
+
+    const data = await res.text();
+
+    alert(data);
+
+    // redirect
+    window.location.href = "Vendor_Basic_Detail.html";
+}
+
+</script>
+
+</body>
+</html>

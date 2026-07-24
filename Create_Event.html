@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Event - Fusion Event Management</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:40px;
+
+            background-image:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+                url("2.jpg");
+
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+        }
+
+        .form-container{
+            width:520px;
+            padding:35px;
+            border-radius:20px;
+
+            background:rgba(255,255,255,0.12);
+            backdrop-filter:blur(15px);
+            border:1px solid rgba(255,255,255,0.2);
+
+            box-shadow:0 20px 50px rgba(0,0,0,0.6);
+            color:white;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+            letter-spacing:1px;
+        }
+
+        label{
+            font-size:14px;
+            font-weight:600;
+            margin-top:12px;
+            display:block;
+        }
+
+        input, select, textarea{
+            width:100%;
+            padding:10px;
+            margin-top:6px;
+            border-radius:10px;
+            border:none;
+            outline:none;
+            font-size:14px;
+
+            background:rgba(255,255,255,0.2);
+            color:white;
+        }
+
+        input::placeholder,
+        textarea::placeholder{
+            color:#ddd;
+        }
+
+        option{
+            color:black;
+        }
+
+        textarea{
+            resize:none;
+        }
+
+        .row{
+            display:flex;
+            gap:15px;
+        }
+
+        .row div{
+            flex:1;
+        }
+
+        .btn{
+            margin-top:25px;
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:30px;
+            background:#f9c74f;
+            color:black;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+            font-size:15px;
+        }
+
+        .btn:hover{
+            background:#f8961e;
+            transform:scale(1.05);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h2>✨ Create Your Event</h2>
+
+    <form onsubmit="saveData(event)">
+
+        <label>Event Type</label>
+          <select id="eventType" required>
+    <option value="">Select Event Type</option>
+
+    <!-- Wedding & Social -->
+    <option>Wedding Decor</option>
+    <option>Wedding Management</option>
+    <option>Engagement Ceremony</option>
+    <option>Birthday Celebration</option>
+    <option>Anniversary Party</option>
+    <option>Baby Shower</option>
+
+    <!-- Corporate Events -->
+    <option>Conference Management</option>
+    <option>Product Launch</option>
+    <option>Award Ceremony</option>
+    <option>MICE Event (Meetings, Incentives, Conferences)</option>
+    <option>Hybrid Event</option>
+    <option>Exhibition & Trade Fair</option>
+
+    <!-- Entertainment -->
+    <option>Music Concert</option>
+    <option>Live Performance</option>
+    <option>Artist Management Event</option>
+
+    <!-- Others -->
+    <option>Charity / Fundraiser</option>
+    <option>Sports Event</option>
+</select>
+
+        <div class="row">
+            <div>
+                <label>Date</label>
+                <input type="date" required>
+            </div>
+
+            <div>
+                <label>Time</label>
+                <input type="time" required>
+            </div>
+        </div>
+
+        <label>Location (City)</label>
+        <input type="text" placeholder="Enter City Name" required>
+
+        <label>Budget (₹)</label>
+        <input type="number" id="budget" placeholder="Enter Budget Amount" required>
+
+        <label>Event Description</label>
+        <textarea rows="3" placeholder="Tell us about your event"></textarea>
+
+        <button type="submit" class="btn">
+            Proceed to Vendor Selection →
+        </button>
+
+    </form>
+
+</div>
+<script>
+async function saveData(e){
+    e.preventDefault();
+
+    // 🔥 USER CHECK
+    const user = JSON.parse(localStorage.getItem("userData"));
+
+    if(!user){
+        alert("Please login first");
+        window.location.href = "host-login.html";
+        return;
+    }
+
+    // 🔥 FORM VALUES
+    const eventType = document.getElementById("eventType").value;
+    const date = document.querySelector("input[type='date']").value;
+    const time = document.querySelector("input[type='time']").value;
+    const city = document.querySelector("input[placeholder='Enter City Name']").value;
+    const budget = document.getElementById("budget").value;
+    const description = document.querySelector("textarea").value;
+
+    try{
+
+        const res = await fetch("http://localhost:5000/create-event", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                userId: user._id,
+                eventType,
+                date,
+                time,
+                city,
+                budget,
+                description
+            })
+        });
+
+        let data = null;
+
+        try{
+            data = await res.json();
+        }catch{
+            data = null;
+        }
+
+        // 🔥 SAVE DATA (IMPORTANT)
+        if(data && data._id){
+            localStorage.setItem("eventId", data._id);
+        }
+
+        localStorage.setItem("eventDescription", description);
+
+        alert("Event Created Successfully");
+
+        // 🔥 REDIRECT
+        window.location.href = "Vendor_Selection.html";
+
+    }catch(err){
+        console.log(err);
+
+        // fallback
+        localStorage.setItem("eventDescription", description);
+        alert("Continuing...");
+        window.location.href = "Vendor_Selection.html";
+    }
+}
+</script>
+</body>
+</html>

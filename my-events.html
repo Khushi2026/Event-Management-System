@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Orders</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+    margin:0;
+}
+
+/* 🔥 TOP BAR */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#333;
+    color:white;
+    padding:10px 20px;
+}
+
+.topbar button{
+    background:#ff9800;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+h1{
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+
+
+select{
+    padding:5px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 TOP BAR -->
+<div class="topbar">
+    <h2>My Orders</h2>
+</div>
+
+<div class="container" id="orders"></div>
+
+<script>
+
+const user = JSON.parse(localStorage.getItem("userData"));
+
+
+
+// 🔥 LOAD ORDERS
+async function loadOrders(){
+
+    const res = await fetch(`http://localhost:5000/host/orders/${user._id}`);
+    const orders = await res.json();
+
+    let html = "";
+
+    if(orders.length === 0){
+        html = "<h3 style='text-align:center;'>No Orders Found</h3>";
+    }
+
+    orders.forEach(o => {
+
+        html += `
+        <div class="card">
+            <h3>${o.vendorName}</h3>
+
+            <p><b>Description:</b> ${o.eventDescription}</p>
+            <p><b>Status:</b> ${o.status}</p>
+        `;
+
+        // 💰 PAYMENT
+        if(o.status === "approved" && o.paymentStatus !== "paid"){
+            html += `
+                <button onclick="pay('${o._id}')">
+                    💰 Pay Now
+                </button>
+            `;
+        }
+
+        if(o.paymentStatus === "paid"){
+            html += `<p style="color:green;">✅ Paid</p>`;
+        }
+
+        // ⭐ RATING
+        if(o.status === "approved" && o.rating === 0){
+            html += `
+                <br><br>
+                ⭐ Rate:
+                <select onchange="rate('${o._id}', this.value)">
+                    <option value="">Select</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                </select>
+            `;
+        }
+
+        if(o.rating > 0){
+            html += `<p>⭐ Rating: ${o.rating}/5</p>`;
+        }
+
+        html += `</div>`;
+    });
+
+    document.getElementById("orders").innerHTML = html;
+}
+
+// ⭐ RATE
+async function rate(id, value){
+
+    await fetch("http://localhost:5000/order/rating", {
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body: JSON.stringify({
+            orderId: id,
+            rating: value
+        })
+    });
+
+    alert("Rating Saved ⭐");
+    loadOrders();
+}
+
+// 💰 PAYMENT
+async function pay(id){
+
+    await fetch("http://localhost:5000/order/payment", {
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body: JSON.stringify({
+            orderId: id
+        })
+    });
+
+    alert("Payment Successful 💰");
+    loadOrders();
+}
+
+// 🔥 START
+loadOrders();
+
+</script>
+
+</body>
+</html>
